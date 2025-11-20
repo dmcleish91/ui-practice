@@ -8,9 +8,9 @@ export const Route = createFileRoute('/')({
 function Index() {
   const pages = [
     {
-      name: 'Example 1',
-      path: '/example-1',
-      description: 'A blank page template ready for your UI experiments',
+      name: 'Admin Events',
+      path: '/admin-events',
+      description: 'Manage school events with hover-to-expand details',
       icon: Palette,
     },
     {
@@ -78,7 +78,7 @@ function Index() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="font-semibold text-indigo-600 mt-0.5">2.</span>
-                  <span>Copy the template from <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs font-mono">example-1.tsx</code> or see <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs font-mono">HOW_TO_ADD_PAGES.md</code></span>
+                  <span>Copy the template from <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs font-mono">admin-events.tsx</code> or see <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs font-mono">HOW_TO_ADD_PAGES.md</code></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="font-semibold text-indigo-600 mt-0.5">3.</span>

@@ -10,7 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as Example2RouteImport } from './routes/example-2'
-import { Route as Example1RouteImport } from './routes/example-1'
+import { Route as AdminEventsRouteImport } from './routes/admin-events'
 import { Route as IndexRouteImport } from './routes/index'
 
 const Example2Route = Example2RouteImport.update({
@@ -18,9 +18,9 @@ const Example2Route = Example2RouteImport.update({
   path: '/example-2',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Example1Route = Example1RouteImport.update({
-  id: '/example-1',
-  path: '/example-1',
+const AdminEventsRoute = AdminEventsRouteImport.update({
+  id: '/admin-events',
+  path: '/admin-events',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -31,31 +31,31 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/example-1': typeof Example1Route
+  '/admin-events': typeof AdminEventsRoute
   '/example-2': typeof Example2Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/example-1': typeof Example1Route
+  '/admin-events': typeof AdminEventsRoute
   '/example-2': typeof Example2Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/example-1': typeof Example1Route
+  '/admin-events': typeof AdminEventsRoute
   '/example-2': typeof Example2Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/example-1' | '/example-2'
+  fullPaths: '/' | '/admin-events' | '/example-2'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/example-1' | '/example-2'
-  id: '__root__' | '/' | '/example-1' | '/example-2'
+  to: '/' | '/admin-events' | '/example-2'
+  id: '__root__' | '/' | '/admin-events' | '/example-2'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  Example1Route: typeof Example1Route
+  AdminEventsRoute: typeof AdminEventsRoute
   Example2Route: typeof Example2Route
 }
 
@@ -68,11 +68,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Example2RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/example-1': {
-      id: '/example-1'
-      path: '/example-1'
-      fullPath: '/example-1'
-      preLoaderRoute: typeof Example1RouteImport
+    '/admin-events': {
+      id: '/admin-events'
+      path: '/admin-events'
+      fullPath: '/admin-events'
+      preLoaderRoute: typeof AdminEventsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -87,7 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  Example1Route: Example1Route,
+  AdminEventsRoute: AdminEventsRoute,
   Example2Route: Example2Route,
 }
 export const routeTree = rootRouteImport

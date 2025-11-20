@@ -5,15 +5,14 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useState } from 'react';
 
-export const Route = createFileRoute('/example-1')({
-  component: Example1,
+export const Route = createFileRoute('/admin-events')({
+  component: AdminEvents,
 });
 
 // Mock Data Types
 type SchoolEvent = {
   id: string;
   schoolName: string;
-  eventName: string;
   eventDate: string;
   attendingStudents: number;
   coordinators: string[];
@@ -24,7 +23,6 @@ const mockEvents: SchoolEvent[] = [
   {
     id: '1',
     schoolName: 'Lincoln High School',
-    eventName: 'Science Fair 2024',
     eventDate: '2024-03-15',
     attendingStudents: 145,
     coordinators: ['Erin Yeager', 'Tori Grindle'],
@@ -32,7 +30,6 @@ const mockEvents: SchoolEvent[] = [
   {
     id: '2',
     schoolName: 'Washington Elementary',
-    eventName: 'Spring Concert',
     eventDate: '2024-03-22',
     attendingStudents: 89,
     coordinators: ['Demetri Pascal'],
@@ -40,7 +37,6 @@ const mockEvents: SchoolEvent[] = [
   {
     id: '3',
     schoolName: 'Jefferson Middle School',
-    eventName: 'Math Olympics',
     eventDate: '2024-04-05',
     attendingStudents: 67,
     coordinators: ['Johnny Peak', 'Erin Yeager'],
@@ -48,7 +44,6 @@ const mockEvents: SchoolEvent[] = [
   {
     id: '4',
     schoolName: 'Lincoln High School',
-    eventName: 'Drama Production: Hamlet',
     eventDate: '2024-04-12',
     attendingStudents: 203,
     coordinators: ['Tori Grindle'],
@@ -56,7 +51,6 @@ const mockEvents: SchoolEvent[] = [
   {
     id: '5',
     schoolName: 'Roosevelt Academy',
-    eventName: 'College Fair',
     eventDate: '2024-04-18',
     attendingStudents: 312,
     coordinators: ['Erin Yeager', 'Johnny Peak', 'Demetri Pascal'],
@@ -64,7 +58,6 @@ const mockEvents: SchoolEvent[] = [
   {
     id: '6',
     schoolName: 'Washington Elementary',
-    eventName: 'Art Exhibition',
     eventDate: '2024-04-25',
     attendingStudents: 56,
     coordinators: ['Tori Grindle'],
@@ -72,7 +65,6 @@ const mockEvents: SchoolEvent[] = [
   {
     id: '7',
     schoolName: 'Jefferson Middle School',
-    eventName: 'Track & Field Day',
     eventDate: '2024-05-03',
     attendingStudents: 178,
     coordinators: ['Johnny Peak', 'Demetri Pascal'],
@@ -80,7 +72,6 @@ const mockEvents: SchoolEvent[] = [
   {
     id: '8',
     schoolName: 'Kennedy Prep',
-    eventName: 'Debate Tournament',
     eventDate: '2024-05-10',
     attendingStudents: 42,
     coordinators: ['Erin Yeager'],
@@ -88,14 +79,13 @@ const mockEvents: SchoolEvent[] = [
   {
     id: '9',
     schoolName: 'Madison High School',
-    eventName: 'Summer Orientation',
     eventDate: '2024-06-01',
     attendingStudents: 125,
     coordinators: [],
   },
 ];
 
-function Example1() {
+function AdminEvents() {
   return (
     <div className='min-h-screen bg-white'>
       {/* Navigation Header */}
@@ -106,12 +96,12 @@ function Example1() {
               <Home className='w-5 h-5' />
               <span className='font-medium'>Back to Home</span>
             </Link>
-            <h1 className='text-lg font-semibold text-gray-900'>Example 1</h1>
+            <h1 className='text-lg font-semibold text-gray-900'>Admin Events</h1>
           </div>
         </div>
       </nav>
 
-      {/* Main Content Area - Start building here! */}
+      {/* Main Content Area */}
       <main className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8'>
         <EventControls />
         <EventList events={mockEvents} />
@@ -122,7 +112,7 @@ function Example1() {
 
 function EventControls() {
   return (
-    <div className='mb-6'>
+    <div className='mb-6 max-w-4xl mx-auto'>
       <div className='flex flex-row gap-2'>
         <Select>
           <SelectTrigger className='w-[180px]'>
@@ -152,13 +142,12 @@ function EventControls() {
 
 function EventList({ events }: { events: SchoolEvent[] }) {
   return (
-    <div className='space-y-1'>
+    <div className='space-y-1 max-w-4xl mx-auto'>
       {/* Header Row */}
       <div className='grid grid-cols-12 gap-4 px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wider border-b border-gray-200'>
-        <div className='col-span-3'>School</div>
-        <div className='col-span-4'>Event Name</div>
-        <div className='col-span-2'>Date</div>
-        <div className='col-span-3 text-right'>Actions</div>
+        <div className='col-span-5'>School</div>
+        <div className='col-span-3'>Date</div>
+        <div className='col-span-4 text-right'>Actions</div>
       </div>
 
       {/* Event Rows */}
@@ -185,7 +174,7 @@ function EventRow({ event }: { event: SchoolEvent }) {
   const handleArchiveClick = () => {
     if (isArchiveConfirm) {
       // Confirmed - actually archive the event
-      console.log('Archiving event:', event.id, event.eventName);
+      console.log('Archiving event:', event.id, event.schoolName);
       // TODO: Add actual archive logic here
       setIsArchiveConfirm(false);
     } else {
@@ -208,16 +197,13 @@ function EventRow({ event }: { event: SchoolEvent }) {
     >
       {/* Main Row Content */}
       <div className='grid grid-cols-12 gap-4 px-4 py-4 items-center'>
-        <div className='col-span-3'>
+        <div className='col-span-5'>
           <p className='font-medium text-gray-900 text-sm'>{event.schoolName}</p>
         </div>
-        <div className='col-span-4'>
-          <p className='text-gray-900 text-sm'>{event.eventName}</p>
-        </div>
-        <div className='col-span-2'>
+        <div className='col-span-3'>
           <p className='text-gray-600 text-sm'>{formatDate(event.eventDate)}</p>
         </div>
-        <div className='col-span-3 flex justify-end gap-2'>
+        <div className='col-span-4 flex justify-end gap-2'>
           <Button
             variant='outline'
             size='sm'
@@ -256,7 +242,7 @@ function EventRow({ event }: { event: SchoolEvent }) {
               <span className='text-gray-500'>attending students</span>
             </div>
             <div className='flex items-center gap-2 text-gray-700'>
-              <UserCog className={`w-4 h-4 ${event.coordinators.length === 0 ? 'text-red-500' : 'text-indigo-600'}`} />
+              <UserCog className={`w-4 h-4 ${event.coordinators.length === 0 ? `text-red-500` : `text-indigo-600`}`} />
               <span className='font-medium'>{event.coordinators.length}</span>
               <span className='text-gray-500'>coordinators</span>
             </div>
